@@ -1,0 +1,21 @@
+---
+// Brand motif: two voices (ink and rose lines) that start apart and come together.
+// "divider" weaves across the page and resolves at a point on the right.
+// "meet" brings the lines in from both sides to meet in the middle (used before a call to action).
+// Lines are drawn on scroll by motion.ts via [data-draw]; without JS they are simply visible.
+interface Props { variant?: 'divider' | 'meet'; weight?: number; class?: string }
+const { variant = 'divider', weight = 1.5, class: className } = Astro.props;
+---
+{variant === 'divider' ? (
+  <svg viewBox="0 0 1200 120" class:list={['block h-auto w-full overflow-visible', className]} aria-hidden="true" data-draw>
+    <path d="M0 22 C260 22 400 104 640 78 S980 60 1150 60" fill="none" class="stroke-ink" stroke-width={weight} stroke-linecap="round" />
+    <path d="M0 102 C280 102 420 18 660 44 S990 60 1150 60" fill="none" class="stroke-rose" stroke-width={weight} stroke-linecap="round" />
+    <circle cx="1158" cy="60" r="7" class="fill-ink" data-draw-dot />
+  </svg>
+) : (
+  <svg viewBox="0 0 600 140" class:list={['mx-auto block h-auto w-full max-w-[480px] overflow-visible', className]} aria-hidden="true" data-draw>
+    <path d="M0 40 C140 40 190 112 292 72" fill="none" class="stroke-ink" stroke-width={weight} stroke-linecap="round" />
+    <path d="M600 112 C460 112 410 28 308 72" fill="none" class="stroke-rose" stroke-width={weight} stroke-linecap="round" />
+    <circle cx="300" cy="72" r="7" class="fill-ink" data-draw-dot />
+  </svg>
+)}

@@ -6,7 +6,7 @@ const photo = found[0]?.default;
 ---
 <div class="aspect-[4/5] w-full overflow-hidden rounded-t-[200px] rounded-b-3xl bg-mist">
   {photo ? (
-    <Image src={photo} alt="Vanessa Burke" widths={[400, 640, 900]} sizes="(min-width: 768px) 420px, 60vw" class="h-full w-full object-cover" />
+    <Image src={photo} alt="Vanessa Burke" width={900} widths={[400, 640, 900]} sizes="(min-width: 768px) 420px, 60vw" class="h-full w-full origin-[53%_24%] scale-[1.22] object-cover object-[50%_20%] saturate-90 sepia-10" />
   ) : (
     <svg viewBox="0 0 280 350" class="h-full w-full" aria-hidden="true">
       <rect width="280" height="350" fill="#E3EAEF" />

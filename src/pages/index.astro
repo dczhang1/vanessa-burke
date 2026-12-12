@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
 import InquiryForm from '../components/InquiryForm.astro';
+import ConversationLines from '../components/ConversationLines.astro';
 import { audiences, conversations, approach } from '../data/site';
 ---
 <BaseLayout>
-  <section class="container-page flex flex-wrap items-center gap-14 pb-24 pt-12">
+  <section class="container-page flex flex-wrap items-center gap-8 pb-24 pt-4 sm:gap-14 sm:pt-12">
     <div class="min-w-0 flex-[1_1_460px]">
       <p class="eyebrow">Leadership coaching &amp; consulting</p>
       <h1 class="mb-6 text-[3.25rem] font-medium leading-[1.04] tracking-tight md:text-[4.25rem]">Say the hard thing, <em class="font-normal text-clay">well.</em></h1>
@@ -15,7 +16,7 @@ import { audiences, conversations, approach } from '../data/site';
         <a href="/services/" class="btn btn-outline">See how we can work together</a>
       </div>
     </div>
-    <div class="min-w-0 flex-[1_1_380px]"><HeroArt /></div>
+    <div class="order-first mx-auto w-full max-w-[240px] min-w-0 flex-[1_1_380px] sm:max-w-[340px] lg:order-none lg:max-w-none"><HeroArt /></div>
   </section>
 
   <section class="bg-sand py-[88px]">
@@ -32,12 +33,22 @@ import { audiences, conversations, approach } from '../data/site';
     </div>
   </section>
 
-  <section class="container-page pt-24">
+  <section class="container-page pt-20">
+    <ConversationLines class="mb-16" />
     <p class="eyebrow">The heart of the work</p>
     <h2 class="h2 mb-5 max-w-[720px]" data-reveal>Hard conversations don't have to be avoided or dreaded.</h2>
-    <p class="mb-8 max-w-[640px] text-ink-soft">We prepare what you want to say, practice how to say it, and plan for how it might go, so you can walk in steady and walk out with something resolved.</p>
-    <ul class="flex flex-wrap gap-3">
-      {conversations.map((c) => <li class="rounded-full border border-line bg-ivory px-5 py-3">{c}</li>)}
+    <p class="mb-12 max-w-[640px] text-ink-soft">We prepare what you want to say, practice how to say it, and plan for how it might go, so you can walk in steady and walk out with something resolved.</p>
+    <h3 id="putting-off" class="mb-2 text-[1.75rem] font-medium leading-tight md:text-[2rem]">Which conversation are you putting off?</h3>
+    <p class="mb-6 text-ink-soft">Pick one and we'll start there.</p>
+    <ul class="flex flex-wrap gap-3" aria-labelledby="putting-off">
+      {conversations.map((c) => (
+        <li>
+          <a href="#inquire" data-topic={c} class="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-line bg-ivory px-5 py-3 transition-colors hover:border-clay hover:text-clay aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-ivory">
+            {c}
+            <span class="text-clay transition-transform group-hover:translate-x-0.5 group-aria-[current=true]:text-blush" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -76,3 +87,28 @@ import { audiences, conversations, approach } from '../data/site';
 
   <InquiryForm />
 </BaseLayout>
+
+<script>
+  // Conversation chips: jump to the form and start the message with the chosen topic.
+  // Without JS the chips are plain links to the form.
+  const message = document.getElementById('inquiry-message') as HTMLTextAreaElement | null;
+  const chips = document.querySelectorAll<HTMLAnchorElement>('[data-topic]');
+  let lastLine = '';
+  chips.forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      if (!message) return;
+      e.preventDefault();
+      const topic = chip.dataset.topic ?? '';
+      const line = `The conversation I keep putting off: ${topic.charAt(0).toLowerCase()}${topic.slice(1)}.`;
+      const rest = lastLine && message.value.startsWith(lastLine) ? message.value.slice(lastLine.length).replace(/^\n+/, '') : message.value;
+      message.value = rest ? `${line}\n\n${rest}` : `${line}\n\n`;
+      lastLine = line;
+      chips.forEach((c) => c.removeAttribute('aria-current'));
+      chip.setAttribute('aria-current', 'true');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('inquire')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      message.focus({ preventScroll: true });
+      message.setSelectionRange(message.value.length, message.value.length);
+    });
+  });
+</script>
