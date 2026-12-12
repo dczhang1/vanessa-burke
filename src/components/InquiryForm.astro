@@ -10,6 +10,8 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
   <p class="mb-10 text-center text-ink-soft">Tell me a little about what you're looking for. I'll reply within {site.responseTime} business days.</p>
   <form id="inquiry" method="POST" action={endpoint || undefined} class="flex flex-col gap-5">
     {key && <input type="hidden" name="access_key" value={key} />}
+    <input type="hidden" name="subject" value="New coaching inquiry from vanessaburke.com" />
+    <input type="hidden" name="from_name" value="Vanessa Burke Coaching Inquiry" />
     <input type="text" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <label class="flex flex-col gap-1.5 text-sm font-medium">Name
       <input name="name" required autocomplete="name" class="h-12 rounded-xl border border-[#b9c4cc] bg-white px-4 text-base font-normal" />
