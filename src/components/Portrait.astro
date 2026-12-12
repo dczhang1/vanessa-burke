@@ -1,0 +1,19 @@
+---
+// Drop a photo at src/assets/headshot.jpg (or .png/.webp) and it replaces the placeholder.
+import { Image } from 'astro:assets';
+const found = Object.values(import.meta.glob<{ default: ImageMetadata }>('/src/assets/headshot.{jpg,jpeg,png,webp}', { eager: true }));
+const photo = found[0]?.default;
+---
+<div class="aspect-[4/5] w-full overflow-hidden rounded-t-[200px] rounded-b-3xl bg-mist">
+  {photo ? (
+    <Image src={photo} alt="Vanessa Burke" widths={[400, 640, 900]} sizes="(min-width: 768px) 420px, 60vw" class="h-full w-full object-cover" />
+  ) : (
+    <svg viewBox="0 0 280 350" class="h-full w-full" aria-hidden="true">
+      <rect width="280" height="350" fill="#E3EAEF" />
+      <circle cx="140" cy="125" r="52" fill="#C9A99C" />
+      <path d="M84 120 C84 60 196 60 196 120 C196 96 170 80 140 80 C110 80 84 96 84 120Z" fill="#5A4038" />
+      <path d="M20 350 C20 250 80 205 140 205 C200 205 260 250 260 350Z" fill="#2B3A4A" />
+      <path d="M110 205 L140 245 L170 205Z" fill="#F1DDD6" />
+    </svg>
+  )}
+</div>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { audiences, conversations, approach } from '../data/site';
+---
+<BaseLayout>
+  <section class="container-page flex flex-wrap items-center gap-14 pb-24 pt-12">
+    <div class="min-w-0 flex-[1_1_460px]">
+      <p class="eyebrow">Leadership coaching &amp; consulting</p>
+      <h1 class="mb-6 text-[3.25rem] font-medium leading-[1.04] tracking-tight md:text-[4.25rem]">Say the hard thing, <em class="font-normal text-clay">well.</em></h1>
+      <p class="mb-9 max-w-[500px] text-ink-soft">Coaching for navigating, and starting, the conversations that matter most. Evidence-informed and warmly practical, for early-career professionals, leaders, and academics.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#inquire" class="btn btn-primary">Send an inquiry</a>
+        <a href="/services/" class="btn btn-outline">See how we can work together</a>
+      </div>
+    </div>
+    <div class="min-w-0 flex-[1_1_380px]"><HeroArt /></div>
+  </section>
+
+  <section class="bg-sand py-[88px]">
+    <div class="container-page">
+      <h2 class="h2 mb-12 max-w-[640px]" data-reveal>Who I work with</h2>
+      <div class="grid gap-7 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+        {audiences.map((a) => (
+          <div class="rounded-3xl bg-ivory p-9" data-reveal>
+            <h3 class="mb-3 text-[1.75rem] font-semibold">{a.title}</h3>
+            <p class="text-ink-soft">{a.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page pt-24">
+    <p class="eyebrow">The heart of the work</p>
+    <h2 class="h2 mb-5 max-w-[720px]" data-reveal>Hard conversations don't have to be avoided or dreaded.</h2>
+    <p class="mb-8 max-w-[640px] text-ink-soft">We prepare what you want to say, practice how to say it, and plan for how it might go, so you can walk in steady and walk out with something resolved.</p>
+    <ul class="flex flex-wrap gap-3">
+      {conversations.map((c) => <li class="rounded-full border border-line bg-ivory px-5 py-3">{c}</li>)}
+    </ul>
+  </section>
+
+  <section id="about" class="container-page flex flex-wrap items-center gap-16 py-[104px]">
+    <div class="min-w-0 flex-[1_1_340px]">
+      <svg viewBox="0 0 320 400" class="block h-auto w-full" aria-hidden="true">
+        <rect x="10" y="10" width="300" height="380" rx="150" fill="#E3EAEF" />
+        <circle cx="200" cy="130" r="80" fill="#F1DDD6" />
+        <circle cx="120" cy="270" r="90" fill="#A9BCCB" opacity="0.7" />
+        <path d="M30 330 C110 240 210 380 290 270" fill="none" stroke="#B66A5A" stroke-width="2" />
+      </svg>
+    </div>
+    <div class="min-w-0 flex-[1.4_1_460px]">
+      <p class="eyebrow">About</p>
+      <h2 class="h2 mb-6">Hi, I'm Vanessa.</h2>
+      <p class="mb-4 text-ink-soft">[YOUR BIO, FIRST PARAGRAPH: who you are, your background, and the work you do. Two or three sentences in your own voice.]</p>
+      <p class="mb-4 text-ink-soft">[SECOND PARAGRAPH: what shapes your approach, such as your research or training, and what clients can expect when they work with you.]</p>
+      <p class="text-ink-soft">[CREDENTIALS LINE: degrees, certifications, affiliations.]</p>
+    </div>
+  </section>
+
+  <section class="bg-ink py-[88px] text-ivory">
+    <div class="container-page">
+      <h2 class="h2 mb-12">How I work</h2>
+      <ol class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
+        {approach.map((s, i) => (
+          <li data-reveal>
+            <div class="font-serif text-[2.75rem] leading-none text-[#e7c9be]">{String(i + 1).padStart(2, '0')}</div>
+            <h3 class="mb-2 mt-3 text-[1.625rem] font-semibold">{s.title}</h3>
+            <p class="text-[#d5dee5]">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <InquiryForm />
+</BaseLayout>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vanessaburke.com/sitemap-index.xml

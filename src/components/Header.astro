@@ -1,0 +1,10 @@
+---
+import { site, nav } from '../data/site';
+---
+<header class="container-page flex flex-wrap items-center justify-between gap-4 py-7">
+  <a href="/" class="font-serif text-[1.75rem] font-semibold tracking-wide hover:text-clay">{site.name}</a>
+  <nav aria-label="Main" class="flex flex-wrap items-center gap-7 text-[15px]">
+    {nav.map((n) => <a href={n.href} class="hover:text-clay">{n.label}</a>)}
+    <a href="/#inquire" class="btn btn-primary !min-h-0 !px-6 !py-3">Send an inquiry</a>
+  </nav>
+</header>

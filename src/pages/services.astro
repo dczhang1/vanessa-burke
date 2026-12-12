@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { offerings, steps } from '../data/site';
+---
+<BaseLayout title="Work with me" description="Coaching for early-career professionals, leaders, and academics preparing for the conversations that matter.">
+  <section class="container-page pb-14 pt-16">
+    <p class="eyebrow">Work with me</p>
+    <h1 class="mb-5 max-w-[760px] text-[3rem] font-medium leading-[1.05] md:text-[3.75rem]">Preparing for the conversations <em class="font-normal text-clay">that matter.</em></h1>
+    <p class="max-w-[600px] text-ink-soft">Every engagement begins with a conversation, so we can find the right fit before anything is decided.</p>
+  </section>
+
+  <section class="container-page grid gap-7 pb-22 pt-6 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
+    {offerings.map((o) => (
+      <article class:list={['flex flex-col gap-3.5 rounded-[28px] p-10', o.tone === 'mist' ? 'bg-mist' : 'bg-sand']} data-reveal>
+        <h2 class="text-[2rem] font-semibold leading-tight">{o.title}</h2>
+        <p class="text-ink-soft">{o.body}</p>
+        <p class="text-[15px] text-muted">{o.format}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="bg-ink py-[88px] text-ivory">
+    <div class="container-page">
+      <h2 class="h2 mb-12">What to expect</h2>
+      <ol class="grid gap-9 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+        {steps.map((s, i) => (
+          <li data-reveal>
+            <div class="font-serif text-[2.5rem] leading-none text-[#e7c9be]">{i + 1}</div>
+            <h3 class="mb-1.5 mt-2.5 text-2xl font-semibold">{s.title}</h3>
+            <p class="text-[#d5dee5]">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[760px] px-6 py-24 text-center">
+    <h2 class="h2 mb-4">Not sure which fits?</h2>
+    <p class="mb-8 text-ink-soft">Send an inquiry and we'll figure it out together.</p>
+    <a href="/#inquire" class="btn btn-primary px-9 py-4">Send an inquiry</a>
+  </section>
+</BaseLayout>

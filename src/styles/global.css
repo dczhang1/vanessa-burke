@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource-variable/dm-sans';
+
+@theme {
+  --color-ivory: #fbf8f5;
+  --color-sand: #f4ece6;
+  --color-blush: #f1ddd6;
+  --color-mist: #e3eaef;
+  --color-dusty-blue: #a9bccb;
+  --color-ink: #2b3a4a;
+  --color-ink-soft: #4a5663;
+  --color-muted: #6b5650;
+  --color-clay: #8c4a3f;
+  --color-rose: #b66a5a;
+  --color-line: #e5d9d1;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-serif; }
+  a { @apply transition-colors; }
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1200px] px-6 md:px-10; }
+  .eyebrow { @apply mb-4 text-[13px] uppercase tracking-[0.18em] text-muted; }
+  .h2 { @apply text-[2.4rem] font-medium leading-[1.1] md:text-[2.75rem]; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full px-8 py-3 font-medium; }
+  .btn-primary { @apply bg-ink text-ivory hover:bg-clay hover:text-ivory; }
+  .btn-outline { @apply border border-ink hover:border-clay hover:text-clay; }
+}
