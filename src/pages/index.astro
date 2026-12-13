@@ -4,6 +4,7 @@ import HeroArt from '../components/HeroArt.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import ConversationLines from '../components/ConversationLines.astro';
 import { audiences, conversations, approach, numerals } from '../data/site';
+import { url } from '../lib/url';
 
 // Thesis line; each word fills in as it scrolls past (see motion.ts).
 const thesis = "Hard conversations don't have to be avoided or dreaded.";
@@ -16,7 +17,7 @@ const thesis = "Hard conversations don't have to be avoided or dreaded.";
       <p class="mb-9 max-w-[500px] text-ink-soft" data-hero-item>Coaching for navigating, and starting, the conversations that matter most. Evidence-informed and warmly practical, for early-career professionals, leaders, and academics.</p>
       <div class="flex flex-wrap gap-4" data-hero-item>
         <a href="#inquire" class="btn btn-primary">Send an inquiry</a>
-        <a href="/services/" class="btn btn-outline">See how we can work together</a>
+        <a href={url('/services/')} class="btn btn-outline">See how we can work together</a>
       </div>
     </div>
     <div class="order-first mx-auto w-full max-w-[240px] min-w-0 flex-[1_1_380px] sm:max-w-[340px] lg:order-none lg:max-w-none"><HeroArt /></div>

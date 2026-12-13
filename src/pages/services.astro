@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { offerings, steps, numerals } from '../data/site';
 import ConversationLines from '../components/ConversationLines.astro';
+import { url } from '../lib/url';
 ---
 <BaseLayout title="Work with me" description="Coaching for early-career professionals, leaders, and academics preparing for the conversations that matter.">
   <section class="container-page pb-14 pt-16">
@@ -44,6 +45,6 @@ import ConversationLines from '../components/ConversationLines.astro';
     <ConversationLines variant="meet" class="mb-10" />
     <h2 class="h2 mb-4">Not sure which fits?</h2>
     <p class="mb-8 text-ink-soft">Send an inquiry and we'll figure it out together.</p>
-    <a href="/#inquire" class="btn btn-primary px-9 py-4">Send an inquiry</a>
+    <a href={url('/#inquire')} class="btn btn-primary px-9 py-4">Send an inquiry</a>
   </section>
 </BaseLayout>
