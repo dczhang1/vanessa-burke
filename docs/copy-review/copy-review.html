@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Website copy review | Vanessa Burke</title>
+<style>
+  @font-face { font-family: 'Cormorant'; font-weight: 400; font-style: normal; src: url('../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2'); }
+  @font-face { font-family: 'Cormorant'; font-weight: 400; font-style: italic; src: url('../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2'); }
+  @font-face { font-family: 'Cormorant'; font-weight: 500; font-style: normal; src: url('../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2'); }
+  @font-face { font-family: 'Cormorant'; font-weight: 600; font-style: normal; src: url('../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-style: normal; src: url('../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-style: italic; src: url('../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2'); }
+
+  :root {
+    --ivory: #fbf8f5; --sand: #f4ece6; --blush: #f1ddd6; --mist: #e3eaef;
+    --ink: #2b3a4a; --ink-soft: #4a5663; --muted: #6b5650; --clay: #8c4a3f; --rose: #b66a5a; --line: #e5d9d1;
+  }
+  @page { size: letter; margin: 0.7in 0.7in 0.75in; }
+  @page :first { margin: 0; }
+  @page { @bottom-left { content: 'Vanessa Burke  ·  Website copy review'; font: 8pt 'DM Sans', sans-serif; color: #6b5650; } @bottom-right { content: counter(page); font: 8pt 'DM Sans', sans-serif; color: #6b5650; } }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'DM Sans', sans-serif; font-size: 10pt; line-height: 1.5; color: var(--ink); }
+  h1, h2, h3, .serif { font-family: 'Cormorant', serif; font-weight: 500; }
+  em { font-style: italic; }
+
+  /* Cover */
+  .cover { height: 11in; padding: 1.1in 0.95in 0.8in; background: var(--ivory); display: flex; flex-direction: column; page-break-after: always; }
+  .cover .note { font-family: 'Cormorant', serif; font-style: italic; font-size: 15pt; color: var(--clay); display: flex; align-items: center; gap: 12px; }
+  .cover .note::before { content: ''; width: 30px; height: 1px; background: var(--rose); }
+  .cover h1 { font-size: 50pt; line-height: 1.02; margin: 14px 0 10px; letter-spacing: -0.01em; }
+  .cover h1 em { color: var(--clay); font-weight: 400; }
+  .cover .meta { color: var(--ink-soft); font-size: 10.5pt; margin-bottom: 0.5in; }
+  .cover svg { width: 100%; height: auto; margin: 0 0 0.4in; }
+  .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45in; }
+  .howto h2 { font-size: 17pt; margin: 0 0 8px; }
+  .howto ol, .howto ul { margin: 0; padding-left: 1.1em; color: var(--ink-soft); }
+  .howto li { margin-bottom: 6px; }
+  .legend { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-soft); }
+  .checklist { list-style: none; padding: 0 !important; }
+  .checklist li { display: flex; gap: 10px; align-items: baseline; }
+  .checklist li::before { content: ''; flex: none; width: 10px; height: 10px; border: 1px solid var(--clay); border-radius: 2px; transform: translateY(1px); }
+  .cover .foot { margin-top: auto; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* Tags */
+  .tag { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; vertical-align: 1px; white-space: nowrap; }
+  .tag-fill { background: var(--blush); color: var(--clay); }
+  .tag-check { background: var(--mist); color: var(--ink); }
+  .ph { background: var(--blush); color: var(--clay); padding: 0 3px; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* Pages */
+  .page-head { margin: 0 0 6px; page-break-after: avoid; }
+  .page-head .kicker { font-family: 'Cormorant', serif; font-style: italic; font-size: 13pt; color: var(--clay); }
+  .page-head h1 { font-size: 30pt; line-height: 1.05; margin: 0; }
+  .page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 9pt; }
+  .page-break { page-break-before: always; }
+
+  .colhead { display: grid; grid-template-columns: 1.15in 1fr 2.05in; gap: 0 0.22in; margin-top: 18px; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; border-bottom: 1.5px solid var(--ink); }
+  .colhead span:last-child { padding-left: 2px; }
+
+  section { margin-top: 18px; }
+  section > h2 { font-size: 17pt; margin: 0 0 2px; page-break-after: avoid; display: flex; align-items: baseline; gap: 10px; }
+  section > h2 small { font-family: 'DM Sans', sans-serif; font-size: 8pt; color: var(--muted); font-weight: 400; }
+
+  .row { display: grid; grid-template-columns: 1.15in 1fr 2.05in; gap: 0 0.22in; border-top: 1px solid var(--line); padding: 7px 0 8px; page-break-inside: avoid; break-inside: avoid; }
+  .label { font-size: 8pt; color: var(--muted); padding-top: 2px; line-height: 1.35; }
+  .copy { font-size: 10.5pt; }
+  .copy.big { font-family: 'Cormorant', serif; font-size: 17pt; line-height: 1.2; font-weight: 500; }
+  .copy.big em { color: var(--clay); font-weight: 400; }
+  .copy.mid { font-family: 'Cormorant', serif; font-size: 14pt; line-height: 1.25; font-weight: 500; }
+  .copy.mono { font-family: 'Courier New', monospace; font-size: 9.5pt; letter-spacing: 0.02em; }
+  .copy p { margin: 0 0 4px; }
+  .copy p:last-child { margin-bottom: 0; }
+  .copy ol, .copy ul { margin: 0; padding-left: 1.2em; }
+  .copy li { margin-bottom: 3px; }
+  .copy .sub { font-size: 8.5pt; color: var(--muted); margin-top: 3px; }
+  .notes { min-height: 0.5in; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 21px, #c4b3a8 21px, #c4b3a8 22px); background-position: 0 1px; }
+  .script-item { margin-bottom: 9px; }
+  .script-item:last-child { margin-bottom: 0; }
+  .script-item .cue { font-family: 'Courier New', monospace; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .script-item .dir { font-family: 'Courier New', monospace; font-size: 9pt; font-style: italic; color: var(--muted); }
+  .script-item .line { font-family: 'Cormorant', serif; font-size: 13pt; line-height: 1.25; }
+
+  .closing { margin-top: 26px; padding: 14px 16px; background: var(--sand); border-radius: 6px; page-break-inside: avoid; }
+  .closing h2 { font-size: 15pt; margin: 0 0 4px; }
+  .closing .notes { min-height: 1.6in; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="note">For Vanessa to review</div>
+  <h1>Website copy, <em>on paper.</em></h1>
+  <div class="meta">vanessaburke.com &nbsp;·&nbsp; Home &amp; About, Work with me, and the small print &nbsp;·&nbsp; Draft of December 12, 2026</div>
+
+  <svg viewBox="0 0 1200 120" aria-hidden="true">
+    <path d="M10 70 C 200 20, 330 110, 520 62 S 860 30, 1158 60" fill="none" stroke="#2b3a4a" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M10 46 C 230 100, 380 20, 600 60 S 930 92, 1158 60" fill="none" stroke="#b66a5a" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="1158" cy="60" r="7" fill="#2b3a4a" />
+  </svg>
+
+  <div class="howto">
+    <div>
+      <h2>How to use this</h2>
+      <ol>
+        <li>Read each page top to bottom, the way a visitor would meet it on the site.</li>
+        <li>Mark changes right on the text, or write them in the <strong>Notes</strong> column beside it.</li>
+        <li>Anything that doesn't sound like you is fair game, including headings and button labels.</li>
+        <li>Snap a photo of the marked pages or send them back however is easiest.</li>
+      </ol>
+      <div class="legend">
+        <div><span class="ph">Highlighted text</span> is a placeholder for you to write.</div>
+        <div><span class="tag tag-fill">Fill in</span> &nbsp;marks a line that still needs your words.</div>
+        <div><span class="tag tag-check">Please check</span> &nbsp;marks newer wording you haven't seen yet.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Still needed from you</h2>
+      <ul class="checklist">
+        <li>About: first bio paragraph (2 to 3 sentences, your voice)</li>
+        <li>About: second paragraph (what shapes your approach)</li>
+        <li>About: credentials line (degrees, certifications, affiliations)</li>
+        <li>Format and length for each of the three offerings</li>
+        <li>How many business days you'll take to reply to an inquiry</li>
+        <li>The contact you'd like in the footer (email or LinkedIn)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">The site shows each heading and paragraph exactly as written here. Layout, colors, and animation are left out so the words can be read on their own.</div>
+</div>
+
+<!-- ============ HOME ============ -->
+<div class="page-head">
+  <div class="kicker">Page one</div>
+  <h1>Home &amp; About</h1>
+  <p>vanessaburke.com &nbsp;·&nbsp; the main page, read from top to bottom</p>
+</div>
+
+<div class="colhead"><span>Where</span><span>Copy</span><span>Notes</span></div>
+
+<section>
+  <h2>Top of every page <small>header and menu</small></h2>
+  <div class="row"><div class="label">Name (links home)</div><div class="copy">Vanessa Burke</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Menu links</div><div class="copy">About &nbsp;·&nbsp; Work with me &nbsp;·&nbsp; <strong>Send an inquiry</strong> (button)</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Opening <small>first thing visitors see, beside your photo</small></h2>
+  <div class="row"><div class="label">Small label</div><div class="copy">Leadership coaching &amp; consulting</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Headline</div><div class="copy big">Say the hard thing, <em>well.</em></div><div class="notes"></div></div>
+  <div class="row"><div class="label">Intro</div><div class="copy">Coaching for navigating, and starting, the conversations that matter most. Evidence-informed and warmly practical, for early-career professionals, leaders, and academics.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Buttons</div><div class="copy">Send an inquiry &nbsp;·&nbsp; See how we can work together</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Who I work with</h2>
+  <div class="row"><div class="label">i.</div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Early-career professionals</p><p>Finding your footing, building confidence, and making deliberate choices about where your career goes next.</p></div><div class="notes"></div></div>
+  <div class="row"><div class="label">ii.</div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Individual leaders</p><p>Managers and directors stepping into bigger roles who want a thinking partner for the people side of leading.</p></div><div class="notes"></div></div>
+  <div class="row"><div class="label">iii.</div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Academics</p><p>Faculty, postdocs, and graduate students navigating leadership, advising, and career transitions in academia.</p></div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>The heart of the work</h2>
+  <div class="row"><div class="label">Small label</div><div class="copy">The heart of the work</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Big statement</div><div class="copy big">Hard conversations don't have to be avoided or dreaded.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Paragraph</div><div class="copy">We prepare what you want to say, practice how to say it, and plan for how it might go, so you can walk in steady and walk out with something resolved.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Question</div><div class="copy mid">Which conversation are you putting off?</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Prompt</div><div class="copy">Pick one and we'll start there.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Topic buttons<br />(clicking one starts the inquiry message)</div><div class="copy"><ul>
+    <li>Asking for a raise or promotion</li>
+    <li>Giving feedback that lands</li>
+    <li>Setting a boundary with a boss or advisor</li>
+    <li>Disagreeing with someone senior</li>
+    <li>Addressing conflict on your team</li>
+    <li>Starting the conversation you keep avoiding</li>
+  </ul><div class="sub">Clicking one fills in the message box with: "The conversation I keep putting off: asking for a raise or promotion." (or whichever was picked)</div></div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>About</h2>
+  <div class="row"><div class="label">Small label</div><div class="copy">About</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">Hi, I'm Vanessa.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Bio, paragraph 1 <br /><span class="tag tag-fill">Fill in</span></div><div class="copy"><span class="ph">Who you are, your background, and the work you do. Two or three sentences in your own voice.</span></div><div class="notes" style="min-height:1in"></div></div>
+  <div class="row"><div class="label">Bio, paragraph 2 <br /><span class="tag tag-fill">Fill in</span></div><div class="copy"><span class="ph">What shapes your approach, such as your research or training, and what clients can expect when they work with you.</span></div><div class="notes" style="min-height:1in"></div></div>
+  <div class="row"><div class="label">Credentials <br /><span class="tag tag-fill">Fill in</span></div><div class="copy"><span class="ph">Degrees, certifications, affiliations.</span></div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>How I work <small>set like a page from a script</small></h2>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">How I work</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Scene heading <br /><span class="tag tag-check">Please check</span></div><div class="copy mono">INT. THE CONVERSATION YOU KEEP PUTTING OFF &mdash; DAY</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Three steps<br />Stage directions in italics are new <span class="tag tag-check">Please check</span></div><div class="copy">
+    <div class="script-item"><div class="cue">Name the conversation</div><div class="dir">(before anything is said)</div><div class="line">We get clear on what needs to be said, to whom, and what you actually want from it.</div></div>
+    <div class="script-item"><div class="cue">Ground it in evidence</div><div class="dir">(in rehearsal)</div><div class="line">Practical frameworks drawn from research, then rehearsal so the words feel like yours.</div></div>
+    <div class="script-item"><div class="cue">Move forward</div><div class="dir">(after you walk out)</div><div class="line">Clear next steps and accountability, so insight turns into change.</div></div>
+  </div><div class="notes"></div></div>
+  <div class="row"><div class="label">Closing link <span class="tag tag-check">Please check</span></div><div class="copy mono">CUT TO: LET'S TALK &rarr;</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Let's talk <small>the inquiry form, at the bottom of the page</small></h2>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">Let's talk.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Intro <span class="tag tag-fill">Fill in</span></div><div class="copy">Tell me a little about what you're looking for. I'll reply within <span class="ph">[X]</span> business days.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Form fields</div><div class="copy">Name &nbsp;·&nbsp; Email &nbsp;·&nbsp; What brings you here?</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Button</div><div class="copy">Send inquiry</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Messages after sending</div><div class="copy"><p>While sending: "Sending…"</p><p>Success: "Thank you. I will be in touch soon."</p><p>If it fails: "Something went wrong. Please try again or email me directly."</p></div><div class="notes"></div></div>
+</section>
+
+<!-- ============ WORK WITH ME ============ -->
+<div class="page-head page-break">
+  <div class="kicker">Page two</div>
+  <h1>Work with me</h1>
+  <p>vanessaburke.com/services &nbsp;·&nbsp; the offerings page</p>
+</div>
+
+<div class="colhead"><span>Where</span><span>Copy</span><span>Notes</span></div>
+
+<section>
+  <h2>Opening</h2>
+  <div class="row"><div class="label">Small label</div><div class="copy">Work with me</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Headline</div><div class="copy big">Preparing for the conversations <em>that matter.</em></div><div class="notes"></div></div>
+  <div class="row"><div class="label">Intro</div><div class="copy">Every engagement begins with a conversation, so we can find the right fit before anything is decided.</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Offerings</h2>
+  <div class="row"><div class="label">i. <span class="tag tag-fill">Fill in format</span></div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Early-career coaching</p><p>For professionals early in their careers who want the confidence to advocate for themselves and speak up.</p><p class="sub"><span class="ph">Format: e.g. 3 or 6-month engagement, session length and frequency</span></p></div><div class="notes" style="min-height:0.9in"></div></div>
+  <div class="row"><div class="label">ii. <span class="tag tag-fill">Fill in format</span></div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Leadership coaching</p><p>One-on-one partnership for leaders who need to give hard feedback, resolve conflict, and hold the line well.</p><p class="sub"><span class="ph">Format: e.g. monthly or biweekly sessions, duration</span></p></div><div class="notes" style="min-height:0.9in"></div></div>
+  <div class="row"><div class="label">iii. <span class="tag tag-fill">Fill in format</span></div><div class="copy"><p class="serif" style="font-size:13pt;font-weight:500">Academic career &amp; leadership</p><p>For faculty, postdocs, and grad students navigating advisor relationships, co-author tensions, and tough career talks.</p><p class="sub"><span class="ph">Format: e.g. single sessions or ongoing</span></p></div><div class="notes" style="min-height:0.9in"></div></div>
+</section>
+
+<section>
+  <h2>What to expect</h2>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">What to expect</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Four steps</div><div class="copy"><ol>
+    <li><strong>Send an inquiry.</strong> Share a few details about your goals.</li>
+    <li><strong>Intro conversation.</strong> A short call to see if we're a good fit.</li>
+    <li><strong>Co-create a plan.</strong> We agree on goals, format, and timing.</li>
+    <li><strong>Begin.</strong> Regular sessions with clear next steps.</li>
+  </ol></div><div class="notes" style="min-height:1in"></div></div>
+</section>
+
+<section>
+  <h2>Closing</h2>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">Not sure which fits?</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Line</div><div class="copy">Send an inquiry and we'll figure it out together.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Button</div><div class="copy">Send an inquiry</div><div class="notes"></div></div>
+</section>
+
+<!-- ============ SMALL PRINT ============ -->
+<div class="page-head page-break">
+  <div class="kicker">The small print</div>
+  <h1>Behind the scenes</h1>
+  <p>Words visitors see in passing, in search results, or in your inbox</p>
+</div>
+
+<div class="colhead"><span>Where</span><span>Copy</span><span>Notes</span></div>
+
+<section>
+  <h2>Search results &amp; browser tabs</h2>
+  <div class="row"><div class="label">Home page tab title</div><div class="copy">Vanessa Burke | Leadership coaching</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Work with me tab title</div><div class="copy">Work with me | Vanessa Burke</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Home description<br />(shown under the link in Google and when shared)</div><div class="copy">Coaching for navigating, and starting, the conversations that matter most. Leadership coaching for early-career professionals, leaders, and academics.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Work with me description</div><div class="copy">Coaching for early-career professionals, leaders, and academics preparing for the conversations that matter.</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Inquiry emails <small>what lands in your inbox</small></h2>
+  <div class="row"><div class="label">From</div><div class="copy">Vanessa Burke Coaching Inquiry</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Subject</div><div class="copy">New coaching inquiry from vanessaburke.com</div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Footer <small>bottom of every page</small></h2>
+  <div class="row"><div class="label">Left</div><div class="copy">© 2026 Vanessa Burke · vanessaburke.com</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Right <span class="tag tag-fill">Fill in</span></div><div class="copy"><span class="ph">Email or LinkedIn link</span></div><div class="notes"></div></div>
+</section>
+
+<section>
+  <h2>Missing page <small>shown if a link is broken</small></h2>
+  <div class="row"><div class="label">Heading</div><div class="copy mid">That page isn't here.</div><div class="notes"></div></div>
+  <div class="row"><div class="label">Button</div><div class="copy">Back home</div><div class="notes"></div></div>
+</section>
+
+<div class="closing">
+  <h2>Anything else?</h2>
+  <div style="color:var(--ink-soft)">Words you'd like to add, sections that feel missing, or anything that doesn't sound like you.</div>
+  <div class="notes"></div>
+</div>
+
+</body>
+</html>
