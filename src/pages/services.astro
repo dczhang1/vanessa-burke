@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { offerings, steps } from '../data/site';
+import { offerings, steps, numerals } from '../data/site';
 import ConversationLines from '../components/ConversationLines.astro';
 ---
 <BaseLayout title="Work with me" description="Coaching for early-career professionals, leaders, and academics preparing for the conversations that matter.">
@@ -10,14 +10,19 @@ import ConversationLines from '../components/ConversationLines.astro';
     <p class="max-w-[600px] text-ink-soft" data-hero-item>Every engagement begins with a conversation, so we can find the right fit before anything is decided.</p>
   </section>
 
-  <section class="container-page grid gap-7 pb-22 pt-6 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]" data-stagger>
-    {offerings.map((o) => (
-      <article class:list={['flex flex-col gap-3.5 rounded-[28px] p-10', o.tone === 'mist' ? 'bg-mist' : 'bg-sand']}>
-        <h2 class="text-[2rem] font-semibold leading-tight">{o.title}</h2>
-        <p class="text-ink-soft">{o.body}</p>
-        <p class="text-[15px] text-muted">{o.format}</p>
-      </article>
-    ))}
+  <section class="container-page pb-24 pt-6">
+    <ol class="border-b border-line" data-stagger>
+      {offerings.map((o, i) => (
+        <li class="rule grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 gap-y-3 py-10 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-x-12 lg:py-12">
+          <span class="font-serif text-[2.25rem] italic leading-none text-rose sm:text-[2.75rem]" aria-hidden="true">{numerals[i]}</span>
+          <h2 class="text-[2rem] font-medium leading-tight md:text-[2.25rem]">{o.title}</h2>
+          <div class="col-start-2 lg:col-start-3">
+            <p class="mb-3 text-ink-soft">{o.body}</p>
+            <p class="text-[15px] text-muted">{o.format}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="bg-ink py-[88px] text-ivory">

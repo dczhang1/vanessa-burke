@@ -13,6 +13,9 @@ export const nav = [
   { label: 'Work with me', href: '/services/' },
 ];
 
+// Lowercase roman numerals for the editorial lists.
+export const numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
+
 export const audiences = [
   { title: 'Early-career professionals', body: 'Finding your footing, building confidence, and making deliberate choices about where your career goes next.' },
   { title: 'Individual leaders', body: 'Managers and directors stepping into bigger roles who want a thinking partner for the people side of leading.' },
@@ -28,10 +31,11 @@ export const conversations = [
   'Starting the conversation you keep avoiding',
 ];
 
+// "How I work" is typeset like a script: title is the cue, direction the parenthetical.
 export const approach = [
-  { title: 'Name the conversation', body: 'We get clear on what needs to be said, to whom, and what you actually want from it.' },
-  { title: 'Ground it in evidence', body: 'Practical frameworks drawn from research, then rehearsal so the words feel like yours.' },
-  { title: 'Move forward', body: 'Clear next steps and accountability, so insight turns into change.' },
+  { title: 'Name the conversation', direction: '(before anything is said)', body: 'We get clear on what needs to be said, to whom, and what you actually want from it.' },
+  { title: 'Ground it in evidence', direction: '(in rehearsal)', body: 'Practical frameworks drawn from research, then rehearsal so the words feel like yours.' },
+  { title: 'Move forward', direction: '(after you walk out)', body: 'Clear next steps and accountability, so insight turns into change.' },
 ];
 
 export const offerings = [

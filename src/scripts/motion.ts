@@ -42,6 +42,14 @@ export function initMotion() {
     });
   });
 
+  // Thesis sentence: words start pale and fill in one by one as the reader scrolls past.
+  gsap.utils.toArray<HTMLElement>('[data-fill]').forEach((el) => {
+    gsap.fromTo(el.children, { opacity: 0.18 }, {
+      opacity: 1, ease: 'none', stagger: 0.1,
+      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: 0.5 },
+    });
+  });
+
   // Groups of cards or steps: children fade up in a short sequence.
   gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
     gsap.from(group.children, {

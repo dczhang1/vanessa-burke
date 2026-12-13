@@ -3,7 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import ConversationLines from '../components/ConversationLines.astro';
-import { audiences, conversations, approach } from '../data/site';
+import { audiences, conversations, approach, numerals } from '../data/site';
+
+// Thesis line; each word fills in as it scrolls past (see motion.ts).
+const thesis = "Hard conversations don't have to be avoided or dreaded.";
 ---
 <BaseLayout>
   <section class="container-page flex flex-wrap items-center gap-8 pb-24 pt-4 sm:gap-14 sm:pt-12">
@@ -19,24 +22,29 @@ import { audiences, conversations, approach } from '../data/site';
     <div class="order-first mx-auto w-full max-w-[240px] min-w-0 flex-[1_1_380px] sm:max-w-[340px] lg:order-none lg:max-w-none"><HeroArt /></div>
   </section>
 
-  <section class="bg-sand py-[88px]">
-    <div class="container-page">
-      <h2 class="h2 mb-12 max-w-[640px]" data-reveal>Who I work with</h2>
-      <div class="grid gap-7 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]" data-stagger>
-        {audiences.map((a) => (
-          <div class="rounded-3xl bg-ivory p-9">
-            <h3 class="mb-3 text-[1.75rem] font-semibold">{a.title}</h3>
-            <p class="text-ink-soft">{a.body}</p>
-          </div>
+  <section class="bg-sand py-20 md:py-28">
+    <div class="container-page grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+      <h2 class="h2 lg:sticky lg:top-12 lg:self-start" data-reveal>Who I work with</h2>
+      <ol class="border-b border-line" data-stagger>
+        {audiences.map((a, i) => (
+          <li class="rule grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 py-8 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-6 md:py-10">
+            <span class="font-serif text-[2.25rem] italic leading-none text-rose sm:text-[2.75rem]" aria-hidden="true">{numerals[i]}</span>
+            <div>
+              <h3 class="mb-2 text-[1.75rem] font-medium leading-tight md:text-[2rem]">{a.title}</h3>
+              <p class="max-w-[540px] text-ink-soft">{a.body}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <section class="container-page pt-20">
     <ConversationLines class="mb-16" />
     <p class="eyebrow">The heart of the work</p>
-    <h2 class="h2 mb-5 max-w-[720px]" data-reveal>Hard conversations don't have to be avoided or dreaded.</h2>
+    <h2 class="mb-7 max-w-[920px] text-[2.6rem] font-medium leading-[1.08] md:text-[4rem]" data-fill>
+      {thesis.split(' ').map((w) => <span>{w} </span>)}
+    </h2>
     <p class="mb-12 max-w-[640px] text-ink-soft">We prepare what you want to say, practice how to say it, and plan for how it might go, so you can walk in steady and walk out with something resolved.</p>
     <h3 id="putting-off" class="mb-2 text-[1.75rem] font-medium leading-tight md:text-[2rem]">Which conversation are you putting off?</h3>
     <p class="mb-6 text-ink-soft">Pick one and we'll start there.</p>
@@ -70,18 +78,24 @@ import { audiences, conversations, approach } from '../data/site';
     </div>
   </section>
 
-  <section class="bg-ink py-[88px] text-ivory">
+  <section class="bg-mist py-20 md:py-28">
     <div class="container-page">
-      <h2 class="h2 mb-12">How I work</h2>
-      <ol class="grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]" data-stagger>
-        {approach.map((s, i) => (
-          <li>
-            <div class="font-serif text-[2.75rem] leading-none text-[#e7c9be]">{String(i + 1).padStart(2, '0')}</div>
-            <h3 class="mb-2 mt-3 text-[1.625rem] font-semibold">{s.title}</h3>
-            <p class="text-[#d5dee5]">{s.body}</p>
-          </li>
-        ))}
-      </ol>
+      <h2 class="h2 mb-10 text-center md:mb-14" data-reveal>How I work</h2>
+      <div class="mx-auto max-w-[760px] rounded-sm bg-ivory px-6 py-12 shadow-page sm:px-14 md:py-16">
+        <p class="font-mono text-[13px] uppercase tracking-[0.08em] text-ink-soft">Int. The conversation you keep putting off &mdash; Day</p>
+        <ol class="mt-12 space-y-14" data-stagger>
+          {approach.map((s) => (
+            <li class="mx-auto max-w-[460px] text-center">
+              <h3 class="font-mono text-[14px] font-medium uppercase tracking-[0.2em]">{s.title}</h3>
+              <p class="mt-1 font-mono text-[13px] italic text-muted">{s.direction}</p>
+              <p class="mt-4 font-serif text-[1.45rem] leading-snug md:text-[1.6rem]">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-14 text-right">
+          <a href="#inquire" class="inline-flex min-h-11 items-center font-mono text-[13px] uppercase tracking-[0.08em] text-clay underline decoration-rose underline-offset-4 hover:text-ink">Cut to: let's talk &rarr;</a>
+        </p>
+      </div>
     </div>
   </section>
 
