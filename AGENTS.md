@@ -2,6 +2,15 @@
 
 Guidance for AI coding agents (Claude Code, Cursor, OpenCode, etc.) working in this repo.
 
+> **This is a public repository.** Everything committed, including history, is visible to anyone. Never commit anything sensitive or private:
+> - secrets: API keys, tokens, passwords, `.env` files
+> - personal contact details beyond what the live site shows, such as Vanessa's private inbox address
+> - client or coaching notes, testimonials without consent, or any identifiable information about real people
+> - research or human-subjects data of any kind, even de-identified
+> - drafts, contracts, invoices or pricing that aren't meant to be public
+>
+> Before adding images, strip location metadata. If something sensitive does get committed, deleting it later does not remove it from history: stop and tell the user so the secret can be rotated or the history cleaned.
+
 ## Project
 Marketing site for **Vanessa Burke**, a leadership coach and consultant, at **vanessaburke.com**.
 Two pages: Home + About (`/`) and Work with me (`/services/`), plus a 404. Goal: visitors send an inquiry.
