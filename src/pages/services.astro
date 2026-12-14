@@ -1,30 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { offerings, steps, numerals } from '../data/site';
+import { offerings, orgOfferings, steps, numerals } from '../data/site';
 import ConversationLines from '../components/ConversationLines.astro';
 import { url } from '../lib/url';
+
+const groups = [
+  { id: 'individuals', label: 'For individuals', heading: 'One-on-one coaching', intro: 'A thinking partner and a place to rehearse, for the conversations in your own career.', items: offerings, bg: '' },
+  { id: 'organizations', label: 'For organizations', heading: 'Consulting for teams & organizations', intro: 'For leadership teams, departments, and organizations working on how people lead, give feedback, and speak up.', items: orgOfferings, bg: 'bg-sand' },
+];
 ---
-<BaseLayout title="Work with me" description="Coaching for early-career professionals, leaders, and academics preparing for the conversations that matter.">
+<BaseLayout title="Work with me" description="Leadership coaching for individuals, and leadership and culture consulting for organizations, built around the conversations that matter.">
   <section class="container-page pb-14 pt-16">
     <p class="eyebrow" data-hero-item>Work with me</p>
     <h1 data-hero-item class="mb-5 max-w-[760px] text-[3rem] font-medium leading-[1.05] md:text-[3.75rem]">Preparing for the conversations <em class="font-normal text-clay">that matter.</em></h1>
-    <p class="max-w-[600px] text-ink-soft" data-hero-item>Every engagement begins with a conversation, so we can find the right fit before anything is decided.</p>
+    <p class="max-w-[600px] text-ink-soft" data-hero-item>One-on-one coaching for individuals, and consulting for teams and organizations. Every engagement begins with a conversation, so we can find the right fit before anything is decided.</p>
+    <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-3" data-hero-item>
+      {groups.map((g) => (
+        <a href={`#${g.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 hover:border-clay hover:text-clay">{g.label} <span class="text-clay" aria-hidden="true">&darr;</span></a>
+      ))}
+    </nav>
   </section>
 
-  <section class="container-page pb-24 pt-6">
-    <ol class="border-b border-line" data-stagger>
-      {offerings.map((o, i) => (
-        <li class="rule grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 gap-y-3 py-10 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-x-12 lg:py-12">
-          <span class="font-serif text-[2.25rem] italic leading-none text-rose sm:text-[2.75rem]" aria-hidden="true">{numerals[i]}</span>
-          <h2 class="text-[2rem] font-medium leading-tight md:text-[2.25rem]">{o.title}</h2>
-          <div class="col-start-2 lg:col-start-3">
-            <p class="mb-3 text-ink-soft">{o.body}</p>
-            <p class="text-[15px] text-muted">{o.format}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+  {groups.map((g) => (
+    <section id={g.id} class:list={['scroll-mt-6 py-16 md:py-24', g.bg]}>
+      <div class="container-page grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
+        <div class="lg:sticky lg:top-12 lg:self-start" data-reveal>
+          <p class="eyebrow">{g.label}</p>
+          <h2 class="h2 mb-3">{g.heading}</h2>
+          <p class="max-w-[360px] text-ink-soft">{g.intro}</p>
+        </div>
+        <ol class="border-b border-line" data-stagger>
+          {g.items.map((o, i) => (
+            <li class="rule grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 gap-y-3 py-9 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6 xl:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.25fr)] xl:gap-x-10">
+              <span class="font-serif text-[2.25rem] italic leading-none text-rose sm:text-[2.5rem]" aria-hidden="true">{numerals[i]}</span>
+              <h3 class="text-[1.75rem] font-medium leading-tight md:text-[2rem]">{o.title}</h3>
+              <div class="col-start-2 xl:col-start-3">
+                <p class="mb-3 text-ink-soft">{o.body}</p>
+                <p class="text-[15px] text-muted">{o.format}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
 
   <section class="bg-ink py-[88px] text-ivory">
     <div class="container-page">
@@ -44,7 +63,7 @@ import { url } from '../lib/url';
   <section class="mx-auto max-w-[760px] px-6 py-24 text-center">
     <ConversationLines variant="meet" class="mb-10" />
     <h2 class="h2 mb-4">Not sure which fits?</h2>
-    <p class="mb-8 text-ink-soft">Send an inquiry and we'll figure it out together.</p>
+    <p class="mb-8 text-ink-soft">Whether it's for you or your whole team, send an inquiry and we'll figure it out together.</p>
     <a href={url('/#inquire')} class="btn btn-primary px-9 py-4">Send an inquiry</a>
   </section>
 </BaseLayout>

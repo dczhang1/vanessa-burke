@@ -3,7 +3,7 @@ export const site = {
   name: 'Vanessa Burke',
   url: 'https://vanessaburke.com',
   description:
-    'Coaching for navigating, and starting, the conversations that matter most. Leadership coaching for early-career professionals, leaders, and academics.',
+    'Coaching and consulting for the conversations that matter most. Leadership coaching for early-career professionals, leaders, and academics, and leadership and culture consulting for organizations.',
   contact: '[Email or LinkedIn link]',
   responseTime: '[X]',
 };
@@ -19,7 +19,7 @@ export const numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
 export const audiences = [
   { title: 'Early-career professionals', body: 'Finding your footing, building confidence, and making deliberate choices about where your career goes next.' },
   { title: 'Individual leaders', body: 'Managers and directors stepping into bigger roles who want a thinking partner for the people side of leading.' },
-  { title: 'Academics', body: 'Faculty, postdocs, and graduate students navigating leadership, advising, and career transitions in academia.' },
+  { title: 'Organizations', body: 'Companies, nonprofits, and academic departments that want leaders who handle hard conversations well, and a culture where people speak up.' },
 ];
 
 export const conversations = [
@@ -29,6 +29,7 @@ export const conversations = [
   'Disagreeing with someone senior',
   'Addressing conflict on your team',
   'Starting the conversation you keep avoiding',
+  'Building a team where people speak up',
 ];
 
 // "How I work" is typeset like a script: title is the cue, direction the parenthetical.
@@ -39,10 +40,18 @@ export const approach = [
 ];
 
 export const offerings = [
-  { title: 'Early-career coaching', body: 'For professionals early in their careers who want the confidence to advocate for themselves and speak up.', format: '[FORMAT: e.g. 3 or 6-month engagement, session length and frequency]', tone: 'sand' },
-  { title: 'Leadership coaching', body: 'One-on-one partnership for leaders who need to give hard feedback, resolve conflict, and hold the line well.', format: '[FORMAT: e.g. monthly or biweekly sessions, duration]', tone: 'mist' },
-  { title: 'Academic career & leadership', body: 'For faculty, postdocs, and grad students navigating advisor relationships, co-author tensions, and tough career talks.', format: '[FORMAT: e.g. single sessions or ongoing]', tone: 'sand' },
+  { title: 'Early-career coaching', body: 'For professionals early in their careers who want the confidence to advocate for themselves and speak up.', format: '[FORMAT: e.g. 3 or 6-month engagement, session length and frequency]' },
+  { title: 'Leadership coaching', body: 'One-on-one partnership for leaders who need to give hard feedback, resolve conflict, and hold the line well.', format: '[FORMAT: e.g. monthly or biweekly sessions, duration]' },
+  { title: 'Academic career & leadership', body: 'For faculty, postdocs, and grad students navigating advisor relationships, co-author tensions, and tough career talks.', format: '[FORMAT: e.g. single sessions or ongoing]' },
 ] as const;
+
+// Consulting for teams and organizations. Formats are placeholders for Vanessa to fill in.
+export const orgOfferings = [
+  { title: 'Leadership development', body: 'Coaching and programs for managers and emerging leaders, built around the conversations their roles actually demand.', format: '[FORMAT: e.g. cohort program, length, group size]' },
+  { title: 'Workshops & training', body: 'Interactive sessions on giving feedback, navigating conflict, and speaking up, grounded in research and built around practice.', format: '[FORMAT: e.g. half-day or full-day, in person or virtual]' },
+  { title: 'Culture & team consulting', body: "Working with leadership teams to understand what's going unsaid, and to build norms where candor and care go together.", format: '[FORMAT: e.g. listening sessions, recommendations, ongoing support]' },
+  { title: 'Facilitation', body: 'A steady, neutral guide for the conversations a team needs to have: retreats, reorganizations, and moments of tension.', format: '[FORMAT: e.g. single sessions or offsites]' },
+];
 
 export const steps = [
   { title: 'Send an inquiry', body: 'Share a few details about your goals.' },
