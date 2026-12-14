@@ -4,7 +4,11 @@ export const site = {
   url: 'https://vanessaburke.com',
   description:
     'Coaching and consulting for the conversations that matter most. Leadership coaching for early-career professionals, leaders, and academics, and leadership and culture consulting for organizations.',
-  contact: '[Email or LinkedIn link]',
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vanessa-burke-ph-d-a18a69108/' },
+    { label: 'LSU faculty page', href: 'https://www.lsu.edu/hss/psychology/faculty/industrial/vanessa_burke.php' },
+  ],
+  lab: { label: 'IDEAL Lab', href: 'https://ideal-lab.us/' },
   responseTime: '[X]',
 };
 

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import ConversationLines from '../components/ConversationLines.astro';
-import { audiences, conversations, approach, numerals } from '../data/site';
+import { site, audiences, conversations, approach, numerals } from '../data/site';
 import { url } from '../lib/url';
 
 // Thesis line; each word fills in as it scrolls past (see motion.ts).
@@ -73,7 +73,7 @@ const thesis = "Hard conversations don't have to be avoided or dreaded.";
     <div class="min-w-0 flex-[1.4_1_460px]">
       <p class="eyebrow">About</p>
       <h2 class="h2 mb-6">Hi, I'm Vanessa.</h2>
-      <p class="mb-4 text-ink-soft">[YOUR BIO, FIRST PARAGRAPH: who you are, your background, and the work you do. Two or three sentences in your own voice.]</p>
+      <p class="mb-4 text-ink-soft">[YOUR BIO, FIRST PARAGRAPH: who you are, your background, and the work you do. Two or three sentences in your own voice.] You can read about my research at the <a href={site.lab.href} target="_blank" rel="noopener" class="text-clay underline decoration-rose underline-offset-4 hover:text-ink">{site.lab.label}<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <p class="mb-4 text-ink-soft">[SECOND PARAGRAPH: what shapes your approach, such as your research or training, and what clients can expect when they work with you.]</p>
       <p class="text-ink-soft">[CREDENTIALS LINE: degrees, certifications, affiliations.]</p>
     </div>

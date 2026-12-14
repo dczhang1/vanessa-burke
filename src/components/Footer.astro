@@ -1,7 +1,11 @@
 ---
 import { site } from '../data/site';
 ---
-<footer class="container-page mt-8 flex flex-wrap justify-between gap-3 border-t border-line py-9 text-sm text-muted">
+<footer class="container-page mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-7 text-sm text-muted">
   <span>© {new Date().getFullYear()} {site.name} · vanessaburke.com</span>
-  <span>{site.contact}</span>
+  <ul class="flex flex-wrap gap-x-6">
+    {site.links.map((l) => (
+      <li><a href={l.href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:text-clay hover:decoration-clay">{l.label}<span class="sr-only"> (opens in a new tab)</span></a></li>
+    ))}
+  </ul>
 </footer>
