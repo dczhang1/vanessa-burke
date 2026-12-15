@@ -1,6 +1,6 @@
-// Single source of truth for site-wide copy. Edit placeholders in [BRACKETS] before launch.
+// Single source of truth for site-wide copy.
 export const site = {
-  name: 'Vanessa Burke',
+  name: 'Vanessa Burke, Ph.D.',
   url: 'https://vanessaburke.com',
   description:
     'Coaching and consulting for the conversations that matter most. Leadership coaching for early-career professionals, leaders, and academics, and leadership and culture consulting for organizations.',
@@ -9,7 +9,7 @@ export const site = {
     { label: 'LSU faculty page', href: 'https://www.lsu.edu/hss/psychology/faculty/industrial/vanessa_burke.php' },
   ],
   lab: { label: 'IDEAL Lab', href: 'https://ideal-lab.us/' },
-  responseTime: '[X]',
+  responseTime: '3–4',
 };
 
 export const nav = [
@@ -44,17 +44,17 @@ export const approach = [
 ];
 
 export const offerings = [
-  { title: 'Early-career coaching', body: 'For professionals early in their careers who want the confidence to advocate for themselves and speak up.', format: '[FORMAT: e.g. 3 or 6-month engagement, session length and frequency]' },
-  { title: 'Leadership coaching', body: 'One-on-one partnership for leaders who need to give hard feedback, resolve conflict, and hold the line well.', format: '[FORMAT: e.g. monthly or biweekly sessions, duration]' },
-  { title: 'Academic career & leadership', body: 'For faculty, postdocs, and grad students navigating advisor relationships, co-author tensions, and tough career talks.', format: '[FORMAT: e.g. single sessions or ongoing]' },
+  { title: 'Early-career coaching', body: 'For professionals early in their careers who want the confidence to advocate for themselves and speak up.', format: 'Format: 3-month engagement | Six 50-minute biweekly virtual sessions + async prep notes before key conversations.' },
+  { title: 'Leadership coaching', body: 'One-on-one partnership for leaders who need to give hard feedback, resolve conflict, and hold the line well.', format: 'Format: 3- or 6-month engagement | Biweekly 60-minute sessions (virtual), with optional Hogan assessment debrief.' },
+  { title: 'Academic career & leadership', body: 'For faculty, postdocs, and grad students navigating advisor relationships, co-author tensions, and tough career talks.', format: 'Format: Single 75-minute strategy intensive or 3-session package (60 minutes each, scheduled flexibly around academic milestones).' },
 ] as const;
 
-// Consulting for teams and organizations. Formats are placeholders for Vanessa to fill in.
+// Consulting for teams and organizations.
 export const orgOfferings = [
-  { title: 'Leadership development', body: 'Coaching and programs for managers and emerging leaders, built around the conversations their roles actually demand.', format: '[FORMAT: e.g. cohort program, length, group size]' },
-  { title: 'Workshops & training', body: 'Interactive sessions on giving feedback, navigating conflict, and speaking up, grounded in research and built around practice.', format: '[FORMAT: e.g. half-day or full-day, in person or virtual]' },
-  { title: 'Culture & team consulting', body: "Working with leadership teams to understand what's going unsaid, and to build norms where candor and care go together.", format: '[FORMAT: e.g. listening sessions, recommendations, ongoing support]' },
-  { title: 'Facilitation', body: 'A steady, neutral guide for the conversations a team needs to have: retreats, reorganizations, and moments of tension.', format: '[FORMAT: e.g. single sessions or offsites]' },
+  { title: 'Leadership development', body: 'Coaching and programs for managers and emerging leaders, built around the conversations their roles actually demand.', format: 'Format: 6- or 8-week small-group cohort (8–12 leaders) | Biweekly 90-minute virtual labs + one 1:1 coaching session per participant.' },
+  { title: 'Workshops & training', body: 'Interactive sessions on giving feedback, navigating conflict, and speaking up, grounded in research and built around practice.', format: 'Format: 2-hour virtual intensive or half-day in-person workshop | Teams of 10–30.' },
+  { title: 'Culture & team consulting', body: "Working with leadership teams to understand what's going unsaid, and to build norms where candor and care go together.", format: 'Format: 4- to 6-week diagnostic sprint | Confidential 1:1 listening interviews, theme synthesis, and a half-day leadership readout and norm-setting session.' },
+  { title: 'Facilitation', body: 'A steady, neutral guide for the conversations a team needs to have: retreats, reorganizations, and moments of tension.', format: 'Format: Half-day or full-day facilitated offsite, or single 2- to 3-hour high-stakes team session (in person or virtual).' },
 ];
 
 export const steps = [
